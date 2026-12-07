@@ -1,5 +1,13 @@
 package ec.edu.uteq.estudiantes.dto;
 
-public class EstudianteDTO {
-    // TODO: implementar durante la práctica.
-}
+public record EstudianteDTO(
+    Long id,
+    String codigo,
+    String cedula,
+    String nombres,
+    String apellidos,
+    String correo,
+    String carrera,
+    Integer semestre,
+    boolean estado
+) {}
