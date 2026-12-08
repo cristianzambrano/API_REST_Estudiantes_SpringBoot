@@ -15,12 +15,15 @@ public class EstudianteController {
     public EstudianteController(EstudianteService service) {
         this.service = service;
     }
+
     @GetMapping
     public List<EstudianteDTO> listar() { return service.listar(); }
+
     @GetMapping("/{id}")
     public EstudianteDTO buscar(@PathVariable Long id) {
         return service.buscar(id);
     }
+
     @PostMapping
     public ResponseEntity<EstudianteDTO> crear(
             @Valid @RequestBody EstudianteRequest req) {
@@ -28,6 +31,7 @@ public class EstudianteController {
         return ResponseEntity.created(
             URI.create("/api/estudiantes/" + e.id())).body(e);
     }
+
     @PutMapping("/{id}")
     public EstudianteDTO actualizar(@PathVariable Long id,
             @Valid @RequestBody EstudianteRequest req) {
@@ -38,12 +42,15 @@ public class EstudianteController {
         service.eliminar(id);
         return ResponseEntity.noContent().build();
     }
+
     @GetMapping("/carrera/{carrera}")
     public List<EstudianteDTO> carrera(@PathVariable String carrera) {
         return service.porCarrera(carrera);
     }
+
     @GetMapping("/activos")
     public List<EstudianteDTO> activos() { return service.activos(); }
+
     @GetMapping("/total")
     public long total() { return service.total(); }
 }
